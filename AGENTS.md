@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All editable content (contact details, timings, sevas, festivals, gallery list, UI text) lives in plain files under `src/content/`, with Kannada and English side by side; pages read from there. Why: the owner is not a programmer and edits these files by hand.
+- Images are plain files in `public/images/` referenced by direct `/images/<name>.jpg` paths, not asset pointers or imports. Why: the owner replaces photos by dropping a file with the same name.
+- Language is React state in `src/components/LanguageContext.tsx` (default Kannada), not URL-based; every visible string must exist in both languages. Why: the owner asked for a simple useState switch.
+- Keep the README "What to change, and where" table in step with `src/content/` when files or comment markers change.
