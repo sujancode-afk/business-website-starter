@@ -12,20 +12,23 @@ const timingIcons = { morning: Sunrise, break: DoorClosed, evening: Sunset, spec
 export function TimingCards() {
   const { lang } = useLanguage();
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
       {timings.map((item) => {
         const Icon = timingIcons[item.icon];
         return (
           <article
             key={item.label_en}
-            className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-temple"
+            className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-temple lg:block lg:p-6 lg:text-center"
           >
-            <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-saffron-gold text-secondary-foreground">
-              <Icon className="size-7" />
+            {/* On phones and tablets: icon on the left, text on the right. On computers: stacked. */}
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-saffron-gold text-secondary-foreground lg:mx-auto lg:size-14">
+              <Icon className="size-6 lg:size-7" />
             </span>
-            <h3 className="mt-4 text-lg font-semibold text-primary">{item[`label_${lang}`]}</h3>
-            <p className="mt-2 text-base font-semibold text-foreground">{item[`time_${lang}`]}</p>
-            <p className="mt-2 text-sm text-muted-foreground">{item[`note_${lang}`]}</p>
+            <div className="min-w-0">
+              <h3 className="text-base font-semibold text-primary sm:text-lg lg:mt-4">{item[`label_${lang}`]}</h3>
+              <p className="text-base font-semibold text-foreground lg:mt-2">{item[`time_${lang}`]}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground lg:mt-2">{item[`note_${lang}`]}</p>
+            </div>
           </article>
         );
       })}

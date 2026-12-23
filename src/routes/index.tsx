@@ -62,7 +62,7 @@ function HomePage() {
           className="absolute inset-0 -z-10 size-full object-cover"
         />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-primary-deep via-primary-deep/70 to-primary-deep/30" />
-        <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:py-28 lg:py-36">
+        <div className="mx-auto max-w-4xl px-4 py-14 text-center sm:py-24 lg:py-36">
           <p className="text-3xl text-gold" aria-hidden="true">ॐ</p>
           <p className="mt-2 text-base font-medium tracking-wide text-gold sm:text-lg">{t.tagline}</p>
           <h1 className="mt-4 text-2xl font-semibold text-balance sm:text-4xl lg:text-5xl">{t.heroTitle}</h1>
@@ -80,8 +80,8 @@ function HomePage() {
       </section>
 
       {/* ---------------- INTRODUCTION ---------------- */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
-        <div className="grid grid-cols-2 gap-4">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:py-16 lg:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-xl grid-cols-2 gap-3 sm:gap-4 lg:max-w-none">
           {/* CHANGE TEMPLE IMAGES HERE: deity photographs */}
           <figure className="overflow-hidden rounded-2xl border-2 border-gold shadow-temple">
             <img src="/images/veerabhadreshwara.jpg" alt={t.aboutLordTitle} loading="lazy" width={800} height={1000} className="aspect-[4/5] size-full object-cover" />
@@ -105,7 +105,7 @@ function HomePage() {
 
       {/* ---------------- DARSHAN TIMINGS ---------------- */}
       <section className="bg-muted bg-kolam">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <SectionHeading title={t.homeDarshanTitle} text={t.darshanNotice} />
           <TimingCards />
           <div className="mt-8 text-center">
@@ -117,7 +117,7 @@ function HomePage() {
       </section>
 
       {/* ---------------- POPULAR SEVAS ---------------- */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
         <SectionHeading title={t.homeSevasTitle} text={t.homeSevasText} />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {popularSevas.map((seva) => (
@@ -133,7 +133,7 @@ function HomePage() {
 
       {/* ---------------- FESTIVALS ---------------- */}
       <section className="bg-muted bg-kolam">
-        <div className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
           <SectionHeading title={t.homeFestivalsTitle} />
           {/* Festival announcement. Change the wording in translations.ts (announcementText) */}
           <div className="mb-10 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 rounded-2xl bg-temple p-5 text-primary-foreground shadow-temple sm:p-7">
@@ -159,7 +159,7 @@ function HomePage() {
       </section>
 
       {/* ---------------- GALLERY PREVIEW ---------------- */}
-      <section className="mx-auto max-w-6xl px-4 py-16">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16">
         <SectionHeading title={t.homeGalleryTitle} text={t.gallerySubtitle} />
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
           {galleryImages.slice(3, 9).map((image) => (
@@ -184,7 +184,7 @@ function HomePage() {
 
       {/* ---------------- CONTACT ---------------- */}
       <section className="bg-temple text-primary-foreground">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center">
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:py-16 text-center">
           <h2 className="text-2xl font-semibold sm:text-3xl">{t.homeContactTitle}</h2>
           <p className="mx-auto mt-3 max-w-xl text-primary-foreground/85">{t.homeContactText}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">

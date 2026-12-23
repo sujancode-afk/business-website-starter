@@ -53,5 +53,6 @@ browser tab is `public/favicon.png`.
 ## Where the pages are
 
 Each page is one file in `src/routes/`: `index.tsx` (Home), `about.tsx`, `history.tsx`, `darshan.tsx`,
-`sevas.tsx`, `festivals.tsx`, `gallery.tsx`, `contact.tsx`. The header, footer and floating buttons are in
+`sevas.tsx`, `festivals.tsx`, `gallery.tsx`, `contact.tsx`. The header, footer, floating buttons and the
+menu bar at the bottom of phones and tablets (`BottomNav.tsx`) are in
 `src/components/`.

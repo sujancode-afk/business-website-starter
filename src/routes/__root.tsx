@@ -16,6 +16,7 @@ import { LanguageProvider, useLanguage } from "../components/LanguageContext";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { FloatingButtons } from "../components/FloatingButtons";
+import { BottomNav } from "../components/BottomNav";
 
 function NotFoundComponent() {
   const { t } = useLanguage();
@@ -83,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "ಶ್ರೀ ವೀರಭದ್ರೇಶ್ವರ ಸ್ವಾಮಿ ದೇವಸ್ಥಾನ | Sri Veerabhadreshwara Swamy Temple" },
       {
         name: "description",
@@ -138,14 +139,16 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <LanguageProvider>
-        <div className="flex min-h-screen flex-col">
+        {/* The space at the bottom keeps the footer clear of the phone menu bar */}
+        <div className="flex min-h-dvh flex-col bg-primary-deep pb-[calc(3.75rem+env(safe-area-inset-bottom))] lg:pb-0">
           <Header />
-          <main className="flex-1">
+          <main className="flex-1 bg-background">
             <Outlet />
           </main>
           <Footer />
         </div>
         <FloatingButtons />
+        <BottomNav />
       </LanguageProvider>
     </QueryClientProvider>
   );

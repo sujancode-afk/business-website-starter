@@ -47,7 +47,7 @@ function HistoryPage() {
             height={900}
             className="aspect-[4/3] w-full rounded-2xl border-2 border-gold object-cover shadow-temple lg:sticky lg:top-40"
           />
-          <ol className="relative space-y-8 border-l-2 border-secondary/60 pl-7">
+          <ol className="relative ml-4 space-y-8 border-l-2 border-secondary/60 pl-7">
             {sections.map((section, index) => (
               <li key={section.title} className="relative">
                 <span className="absolute top-0 -left-[2.65rem] flex size-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-gold ring-4 ring-background">

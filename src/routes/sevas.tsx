@@ -42,14 +42,14 @@ function SevasPage() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <Notice>{t.sevasNotice}</Notice>
 
-        <div role="group" aria-label={t.sevasTitle} className="mb-10 flex flex-wrap justify-center gap-2">
+        <div role="group" aria-label={t.sevasTitle} className="no-scrollbar -mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
           {categories.map((item) => (
             <button
               key={item.id}
               type="button"
               aria-pressed={category === item.id}
               onClick={() => setCategory(item.id)}
-              className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                 category === item.id
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-card text-foreground hover:bg-accent"

@@ -20,6 +20,13 @@ const kn = {
   navGallery: "ಫೋಟೋ ಗ್ಯಾಲರಿ",
   navContact: "ಸಂಪರ್ಕಿಸಿ",
   menu: "ಮೆನು",
+  // Short names for the bar at the bottom of phones and tablets
+  tabHome: "ಮುಖಪುಟ",
+  tabDarshan: "ದರ್ಶನ",
+  tabSevas: "ಸೇವೆಗಳು",
+  tabContact: "ಸಂಪರ್ಕ",
+  allPages: "ಎಲ್ಲಾ ಪುಟಗಳು",
+  mainMenu: "ಮುಖ್ಯ ಮೆನು",
   closeMenu: "ಮೆನು ಮುಚ್ಚಿ",
 
   // Buttons
@@ -169,6 +176,13 @@ const en: typeof kn = {
   navGallery: "Gallery",
   navContact: "Contact Us",
   menu: "Menu",
+  // Short names for the bar at the bottom of phones and tablets
+  tabHome: "Home",
+  tabDarshan: "Darshan",
+  tabSevas: "Sevas",
+  tabContact: "Contact",
+  allPages: "All pages",
+  mainMenu: "Main menu",
   closeMenu: "Close menu",
 
   // Buttons

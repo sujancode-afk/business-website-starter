@@ -181,6 +181,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Stop phones from enlarging text on their own when the screen is turned */
+    text-size-adjust: 100%;
+  }
+  /* Taps respond at once on touch screens */
+  a,
+  button {
+    touch-action: manipulation;
   }
   body {
     font-family: var(--font-sans);
@@ -195,6 +202,11 @@
     --tw-leading: 1.45;
     line-height: 1.45;
   }
+}
+
+/* Hides the scrollbar on rows that scroll sideways on phones */
+@utility no-scrollbar {
+  scrollbar-width: none;
 }
 
 /* Maroon gradient used for header, banners and footer */

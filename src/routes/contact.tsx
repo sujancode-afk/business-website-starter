@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/Icons";
 import { CallButton, DirectionsButton, InstagramButton, WhatsAppButton } from "@/components/ContactButtons";
 import { timings } from "@/content/timings";
 import {
-  ADDRESS_EN, ADDRESS_KN, ALTERNATE_PHONE_DISPLAY, EMAIL, INSTAGRAM_URL, WHATSAPP_DISPLAY,
+  ADDRESS_EN, ADDRESS_KN, ALTERNATE_PHONE, ALTERNATE_PHONE_DISPLAY, EMAIL, INSTAGRAM_URL, WHATSAPP_DISPLAY, whatsappLink,
 } from "@/content/site";
 
 const title = "ಸಂಪರ್ಕಿಸಿ | Contact – Sri Veerabhadreshwara Swamy Temple";
@@ -59,10 +59,14 @@ function ContactPage() {
 
         <div className="grid gap-5 md:grid-cols-2">
           <ContactCard icon={<WhatsAppIcon className="size-6" />} label={t.contactWhatsapp}>
-            {WHATSAPP_DISPLAY}
+            <a href={whatsappLink(lang)} target="_blank" rel="noopener noreferrer" className="underline decoration-secondary underline-offset-4">
+              {WHATSAPP_DISPLAY}
+            </a>
           </ContactCard>
           <ContactCard icon={<Phone className="size-6" />} label={t.contactPhone}>
-            {ALTERNATE_PHONE_DISPLAY}
+            <a href={`tel:${ALTERNATE_PHONE}`} className="underline decoration-secondary underline-offset-4">
+              {ALTERNATE_PHONE_DISPLAY}
+            </a>
           </ContactCard>
           <ContactCard icon={<Instagram className="size-6" />} label={t.contactInstagram}>
             <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4 hover:text-secondary">
@@ -87,7 +91,7 @@ function ContactPage() {
           </ContactCard>
         </div>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:justify-center">
           <WhatsAppButton />
           <CallButton />
           <InstagramButton />

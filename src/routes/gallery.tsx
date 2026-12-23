@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/components/LanguageContext";
@@ -46,6 +46,15 @@ function GalleryPage() {
     setOpenIndex((openIndex + change + images.length) % images.length);
   }
 
+  // Swipe left or right on a phone to move between photos
+  const touchStartX = useRef<number | null>(null);
+  function endSwipe(endX: number | undefined) {
+    if (touchStartX.current === null || endX === undefined) return;
+    const distance = endX - touchStartX.current;
+    if (Math.abs(distance) > 40) step(distance < 0 ? 1 : -1);
+    touchStartX.current = null;
+  }
+
   const arrow =
     "absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition hover:scale-110";
 
@@ -55,14 +64,14 @@ function GalleryPage() {
       <section className="mx-auto max-w-6xl px-4 py-14">
         <Notice>{t.galleryNotice}</Notice>
 
-        <div role="group" aria-label={t.galleryTitle} className="mb-8 flex flex-wrap justify-center gap-2">
+        <div role="group" aria-label={t.galleryTitle} className="no-scrollbar -mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0">
           {categories.map((item) => (
             <button
               key={item.id}
               type="button"
               aria-pressed={category === item.id}
               onClick={() => setCategory(item.id)}
-              className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
                 category === item.id
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-card text-foreground hover:bg-accent"
@@ -100,16 +109,22 @@ function GalleryPage() {
 
       {/* Large photo preview */}
       <Dialog open={openImage !== undefined} onOpenChange={(open) => !open && setOpenIndex(null)}>
-        <DialogContent className="max-w-4xl border-gold bg-card p-3 sm:p-4">
+        <DialogContent className="w-[calc(100%-1.5rem)] max-w-4xl rounded-xl border-gold bg-card p-3 sm:p-4">
           {openImage ? (
             <>
               <DialogTitle className="pr-8 font-display text-lg text-primary">{openImage[`title_${lang}`]}</DialogTitle>
               <DialogDescription className="sr-only">{t.galleryTitle}</DialogDescription>
-              <div className="relative">
+              <div
+                className="relative touch-pan-y"
+                onTouchStart={(event) => {
+                  touchStartX.current = event.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(event) => endSwipe(event.changedTouches[0]?.clientX)}
+              >
                 <img
                   src={openImage.src}
                   alt={openImage[`title_${lang}`]}
-                  className="max-h-[75vh] w-full rounded-lg object-contain"
+                  className="max-h-[70dvh] w-full rounded-lg object-contain"
                 />
                 <button type="button" onClick={() => step(-1)} aria-label={t.galPrev} className={`${arrow} left-2`}>
                   <ChevronLeft className="size-6" />

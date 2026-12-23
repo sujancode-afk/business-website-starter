@@ -23,10 +23,10 @@ export function Footer() {
 
         <div>
           <h2 className="text-lg font-semibold text-gold">{t.footerLinks}</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 text-sm">
             {navLinks.map((link) => (
               <li key={link.to}>
-                <Link to={link.to} className="text-primary-foreground/85 hover:text-gold">
+                <Link to={link.to} className="inline-block py-1.5 text-primary-foreground/85 hover:text-gold">
                   {t[link.label]}
                 </Link>
               </li>
